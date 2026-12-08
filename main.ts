@@ -18,7 +18,7 @@
 // I/O paths honour MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR when set (local
 // testing), defaulting to the /input and /output mounts the grader provides.
 
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 // Vowel table: 1 for the ten ASCII vowel bytes, 0 for everything else.
 // Bytes above 127 (UTF-8 continuation/lead bytes, e.g. in é or ü) are 0,
@@ -56,5 +56,4 @@ for (let i = 0; i < n; i++) {
 if (n > 0 && buf[n - 1] !== 10 && !lineHasVowel) vowelFreeLines++;
 
 const outName = name.endsWith('.in') ? `${name.slice(0, -3)}.out` : `${name}.out`;
-mkdirSync(outputDir, { recursive: true }); // the grader mounts /output already; this only helps local runs
 writeFileSync(`${outputDir}/${outName}`, `${vowels}\n${vowelFreeLines}\n`);
